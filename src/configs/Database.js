@@ -48,12 +48,12 @@ export async function initializeDatabase() {
         });
 
 
-        const dbName = process.env.DB_DATABASE || 'deploy';
+        const dbName = process.env.DB_DATABASE || 'lojinha';
 
-
+        await tempConnection.query(`DROP DATABASE IF EXISTS deploy;`);
         await tempConnection.query(`CREATE DATABASE IF NOT EXISTS \`${dbName}\`;`);
         await tempConnection.query(`USE \`${dbName}\`;`);
-
+       
 
         await tempConnection.query(`
             CREATE TABLE categorias (
