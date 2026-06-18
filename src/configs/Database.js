@@ -56,7 +56,7 @@ export async function initializeDatabase() {
        
 
         await tempConnection.query(`
-            CREATE TABLE categorias (
+            CREATE TABLE IF NOT EXISTS categorias (
 	            idCategoria CHAR(36) NOT NULL DEFAULT(UUID()) PRIMARY KEY,
                 descricaoCategoria VARCHAR(100) NOT NULL,
                 dataCad DATETIME DEFAULT CURRENT_TIMESTAMP
@@ -65,7 +65,7 @@ export async function initializeDatabase() {
 
 
         await tempConnection.query(`
-           CREATE TABLE produtos (
+           CREATE TABLE IF NOT EXISTS produtos (
                 idProduto CHAR(36) NOT NULL DEFAULT(UUID()) PRIMARY KEY,
                 idCategoriaFK CHAR(36) NOT NULL,
                 nomeProduto VARCHAR(100) NOT NULL,
